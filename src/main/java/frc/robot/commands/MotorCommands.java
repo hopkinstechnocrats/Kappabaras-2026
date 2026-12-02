@@ -6,11 +6,20 @@ import frc.robot.subsystems.MotorSubsystem;
 
 public class MotorCommands {
 
-    public static Command spin(MotorSubsystem speed){
+    public static Command mechanismOneSpin(MotorSubsystem speed){
 
             return Commands.run(() -> {
 
-                speed.go(Constants.motorPercentPower);
+                speed.mechanismOneSpin(Constants.mechanismOnePower);
+                
+            }, speed);
+        }
+
+        public static Command mechanismTwoSpin(MotorSubsystem speed){
+
+            return Commands.run(() -> {
+
+                speed.mechanismTwoSpin(Constants.mechanismTwoPower);
                 
             }, speed);
         }

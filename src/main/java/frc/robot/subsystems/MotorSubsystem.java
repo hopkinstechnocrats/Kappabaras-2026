@@ -6,17 +6,26 @@ import frc.robot.Constants;
 
 public class MotorSubsystem extends SubsystemBase{
     
-    WPI_TalonSRX motorExample;
+    WPI_TalonSRX mechanismOne;
+
+    WPI_TalonSRX mechanismTwo;
+
 
     public MotorSubsystem(){
-        motorExample = new WPI_TalonSRX(Constants.testMotorCANID);
+        mechanismOne = new WPI_TalonSRX(Constants.testMotorCANID);
+        mechanismTwo = new WPI_TalonSRX(Constants.mechanismtwoCANID);
     }
 
-    public void go(double power){
-        motorExample.set(power);
+    public void mechanismOneSpin(double power){
+        mechanismOne.set(power);
+    }
+
+    public void mechanismTwoSpin(double power){
+        mechanismTwo.set(power);
     }
 
     public void brake(){
-        motorExample.set(Constants.testMotorBrakeSpeed);
+        mechanismOne.set(Constants.testMotorBrakeSpeed);
+        mechanismTwo.set(Constants.testMotorBrakeSpeed);
     }
 }

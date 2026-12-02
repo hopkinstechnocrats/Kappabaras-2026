@@ -57,7 +57,8 @@ public class RobotContainer {
    */
   private void configureButtonBindings() {
    
-    operatorController.a().whileTrue(MotorCommands.spin(motorSubsystem));
+    operatorController.a().whileTrue(MotorCommands.mechanismOneSpin(motorSubsystem));
+    operatorController.b().whileTrue(MotorCommands.mechanismTwoSpin(motorSubsystem));
   }
    
   
