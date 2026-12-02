@@ -36,6 +36,8 @@ public class RobotContainer {
     // Configure the button bindings
     configureButtonBindings();
 
+    motorSubsystem.setDefaultCommand(MotorCommands.brake(motorSubsystem));
+
     driveSubsystem.setDefaultCommand(
             new RunCommand(
                     () -> {

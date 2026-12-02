@@ -14,4 +14,13 @@ public class MotorCommands extends Command {
 
             }, speed);
         }
+
+    public static Command brake(MotorSubsystem speed){
+
+            return Commands.run(() -> {
+
+                speed.go(0);
+
+            }, speed);
+        }
 }
