@@ -13,7 +13,7 @@ import edu.wpi.first.wpilibj2.command.button.CommandXboxController;
 import edu.wpi.first.wpilibj2.command.button.Trigger;
 import frc.robot.Constants;
 import frc.robot.subsystems.DriveSubsystem;
-import frc.robot.subsystems.MotorExamplesSubsystem;
+import frc.robot.subsystems.MechanismsSubsystem;
 import edu.wpi.first.wpilibj2.command.Command;
 import frc.robot.commands.MotorExampleCommands;
 
@@ -27,7 +27,7 @@ public class RobotContainer {
   // The robot's subsystems and commands are defined here...
   private final DriveSubsystem driveSubsystem = new DriveSubsystem();
 
-  private final MotorExamplesSubsystem motorExamplesSubsystem = new MotorExamplesSubsystem();
+  private final MechanismsSubsystem motorExamplesSubsystem = new MechanismsSubsystem();
 
   private final XboxController driveController = new XboxController(Constants.SubsystemConstants.driverXboxControllerPort);
   
@@ -58,8 +58,10 @@ public class RobotContainer {
   private void configureButtonBindings() {
 
     operatorController.a().whileTrue(MotorExampleCommands.SpinMotorPercentSpeedCommand(motorExamplesSubsystem, 0.5));
-    
+    operatorController.x().whileTrue(MotorExampleCommands.ElevatorMotorPercentSpeedCommand(motorExamplesSubsystem, 0.5));
+    operatorController.y().whileTrue(MotorExampleCommands.ForkliftServoPercentSpeedCommand(motorExamplesSubsystem, 0.5));
   }
+
    
 
 
