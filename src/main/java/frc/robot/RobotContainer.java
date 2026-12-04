@@ -54,8 +54,8 @@ public class RobotContainer {
 
     operatorController.a()/*.whileTrue(CommandFile.CommandName(SubsystemObject))*/;
     //to use this button binding, take the comment markers out of the line of code, (these being the /* and */), and replace the example names
-  }
-   
+
+    operatorController.b().   
   
 
   public DriveSubsystem getDriveSubsystem() {
