@@ -4,14 +4,13 @@
 
 package frc.robot;
 
-
+import edu.wpi.first.wpilibj2.command.Command;
 import edu.wpi.first.wpilibj.GenericHID;
 import edu.wpi.first.wpilibj.XboxController;
 import edu.wpi.first.wpilibj2.command.RunCommand;
 import edu.wpi.first.wpilibj2.command.SequentialCommandGroup;
-import edu.wpi.first.wpilibj2.command.button.CommandXboxController;
-import frc.robot.subsystems.DriveSubsystem;
-import edu.wpi.first.wpilibj2.command.Command;
+import edu.wpi.first.wpilibj2.command.button.CommandXboxController;// Aded for the example, needed for correctly calling buttons
+import frc.robot.subsystems.DriveSubsystem; //added for the example
 
 
 /**
@@ -22,16 +21,19 @@ import edu.wpi.first.wpilibj2.command.Command;
  */
 public class RobotContainer {
   // The robot's subsystems and commands are defined here...
-  private final DriveSubsystem driveSubsystem = new DriveSubsystem();
+  private final DriveSubsystem driveSubsystem = new DriveSubsystem(); //added for the example
 
-  CommandXboxController driveController = new CommandXboxController(Constants.driverXboxControllerPort);
+  CommandXboxController operatorController = new CommandXboxController(Constants.operatorXboxControllerPort); //added for the example
   
-  CommandXboxController operatorController = new CommandXboxController(Constants.operatorXboxControllerPort);
+  CommandXboxController driveController = new CommandXboxController(Constants.driverXboxControllerPort); //added for the example
 
   /** The container for the robot. Contains subsystems, OI devices, and commands. */
   public RobotContainer() {
     // Configure the button bindings
     configureButtonBindings();
+
+
+
     driveSubsystem.setDefaultCommand(
             new RunCommand(
                     () -> {
@@ -51,12 +53,18 @@ public class RobotContainer {
    * edu.wpi.first.wpilibj2.command.button.JoystickButton}.
    */
   private void configureButtonBindings() {
+    //this is the command for turbo mode! 
+    //when the left trigger is held, it runs a different version of the default command, just with a different speed
+    operatorController.leftTrigger().whileTrue(
+        new RunCommand(
+          () -> {
+            driveSubsystem.drive(Constants.maxMotorOutputTurbo*driveController.getLeftY(),
+              Constants.maxMotorOutputTurbo*driveController.getRightY());
+          }
+      , driveSubsystem));
 
-    operatorController.a()/*.whileTrue(CommandFile.CommandName(SubsystemObject))*/;
-    //to use this button binding, take the comment markers out of the line of code, (these being the /* and */), and replace the example names
+    
   }
-   
-  
 
   public DriveSubsystem getDriveSubsystem() {
     return driveSubsystem;

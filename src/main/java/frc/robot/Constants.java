@@ -26,5 +26,6 @@ public final class Constants {
     Sets the maximum power we can drive at. 1.0 is 100%. 
     The number is negative because xbox controllers are down-right positve
     */
-    public static final double maxMotorOutput = 0.7;
+    public static final double maxMotorOutput = 0.4;
+    public static final double maxMotorOutputTurbo = 0.7;
 }
