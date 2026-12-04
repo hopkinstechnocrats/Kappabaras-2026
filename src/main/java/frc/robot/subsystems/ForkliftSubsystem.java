@@ -1,25 +1,21 @@
 package frc.robot.subsystems;
 
-import edu.wpi.first.wpilibj.Servo;
+import com.ctre.phoenix.motorcontrol.can.WPI_TalonSRX;
 import edu.wpi.first.wpilibj2.command.SubsystemBase;
 import frc.robot.Constants;
 
 public class ForkliftSubsystem extends SubsystemBase {
 
    
-     Servo ForkliftServo;
+     WPI_TalonSRX ForkliftMotor;
 
     public ForkliftSubsystem() {
 
-        ForkliftServo = new Servo(Constants.SubsystemConstants.ServoCANID);
+        ForkliftMotor = new WPI_TalonSRX(Constants.SubsystemConstants.ForkliftCANID);
     }
-
-
-
-
         
-    public void ForkliftServoPercentSpeed (double speed){
-        ForkliftServo.set(speed);
+    public void ForkliftMotorPercentSpeed (double speed){
+        ForkliftMotor.set(speed);
     }
 
 }

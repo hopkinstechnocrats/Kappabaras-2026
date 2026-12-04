@@ -24,7 +24,7 @@ public final class Constants{
         public static final int rightFollowerCANID =1; //TODO: get real CANID
 
         public static final int ElevatorCANID =1; //TODO: get real CANID
-        public static final int ServoCANID =1; //TODO: get real CANID
+        public static final int ForkliftCANID =1; //TODO: get real CANID
         public static final double ElevatorPower =.1;
         public static final double ForkliftPower =.1;
         public static final double BreakSpeed =0;

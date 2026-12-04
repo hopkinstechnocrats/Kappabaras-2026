@@ -36,7 +36,7 @@ public class RobotContainer {
 
   /** The container for the robot. Contains subsystems, OI devices, and commands. */
   public RobotContainer() {
-    ForkliftSubsystem.setDefaultCommand(ForkliftCommands.ForkliftServoStopCommand(ForkliftSubsystem));
+    ForkliftSubsystem.setDefaultCommand(ForkliftCommands.ForkliftStopCommand(ForkliftSubsystem));
     ElevatorSubsystem.setDefaultCommand(ElevatorCommands.ElevatorStopCommand(ElevatorSubsystem));
     // Configure the button bindings
     configureButtonBindings();
@@ -61,7 +61,7 @@ public class RobotContainer {
   private void configureButtonBindings() {
 
     operatorController.x().whileTrue(ElevatorCommands.ElevatorSpinCommand(ElevatorSubsystem));
-    operatorController.y().whileTrue(ForkliftCommands.ForkliftServoSpinCommand(ForkliftSubsystem));
+    operatorController.y().whileTrue(ForkliftCommands.ForkliftSpinCommand(ForkliftSubsystem));
   }
 
    

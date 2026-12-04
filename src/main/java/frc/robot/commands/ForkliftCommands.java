@@ -16,15 +16,15 @@ public class ForkliftCommands extends Command {
     Then, outside of the curly brackets, it specifies which subsystem to pull from in the function in the command.
     Now, we have a command that we can run in RobotContainer!
 */
-        public static Command ForkliftServoSpinCommand (ForkliftSubsystem motorSubsystem){
+        public static Command ForkliftSpinCommand (ForkliftSubsystem motorSubsystem){
             return Commands.run(() -> {
-                motorSubsystem.ForkliftServoPercentSpeed(Constants.SubsystemConstants.ForkliftPower);
+                motorSubsystem.ForkliftMotorPercentSpeed(Constants.SubsystemConstants.ForkliftPower);
             }, motorSubsystem);
         }
 
-        public static Command ForkliftServoStopCommand (ForkliftSubsystem motorSubsystem){
+        public static Command ForkliftStopCommand (ForkliftSubsystem motorSubsystem){
             return Commands.run(() -> {
-                motorSubsystem.ForkliftServoPercentSpeed(Constants.SubsystemConstants.BreakSpeed);
+                motorSubsystem.ForkliftMotorPercentSpeed(Constants.SubsystemConstants.BreakSpeed);
             }, motorSubsystem);
         }
 
