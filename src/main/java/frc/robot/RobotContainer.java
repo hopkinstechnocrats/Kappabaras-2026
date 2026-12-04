@@ -10,12 +10,12 @@ import edu.wpi.first.wpilibj.XboxController;
 import edu.wpi.first.wpilibj2.command.RunCommand;
 import edu.wpi.first.wpilibj2.command.SequentialCommandGroup;
 import edu.wpi.first.wpilibj2.command.button.CommandXboxController;
-import edu.wpi.first.wpilibj2.command.button.Trigger;
-import frc.robot.Constants;
 import frc.robot.subsystems.DriveSubsystem;
-import frc.robot.subsystems.MechanismsSubsystem;
+import frc.robot.subsystems.ForkliftSubsystem;
+import frc.robot.subsystems.ElevatorSubsystem;
 import edu.wpi.first.wpilibj2.command.Command;
-import frc.robot.commands.MotorExampleCommands;
+import frc.robot.commands.ForkliftCommands;
+import frc.robot.commands.ElevatorCommands;
 
 /**
  * This class is where the bulk of the robot should be declared. Since Command-based is a
@@ -27,7 +27,8 @@ public class RobotContainer {
   // The robot's subsystems and commands are defined here...
   private final DriveSubsystem driveSubsystem = new DriveSubsystem();
 
-  private final MechanismsSubsystem motorExamplesSubsystem = new MechanismsSubsystem();
+  private final ForkliftSubsystem ForkliftSubsystem = new ForkliftSubsystem();
+  private final ElevatorSubsystem ElevatorSubsystem = new ElevatorSubsystem();
 
   private final XboxController driveController = new XboxController(Constants.SubsystemConstants.driverXboxControllerPort);
   
@@ -35,6 +36,8 @@ public class RobotContainer {
 
   /** The container for the robot. Contains subsystems, OI devices, and commands. */
   public RobotContainer() {
+    ForkliftSubsystem.setDefaultCommand(ForkliftCommands.ForkliftServoStopCommand(ForkliftSubsystem));
+    ElevatorSubsystem.setDefaultCommand(ElevatorCommands.ElevatorStopCommand(ElevatorSubsystem));
     // Configure the button bindings
     configureButtonBindings();
     driveSubsystem.setDefaultCommand(
@@ -57,9 +60,8 @@ public class RobotContainer {
    */
   private void configureButtonBindings() {
 
-    operatorController.a().whileTrue(MotorExampleCommands.SpinMotorPercentSpeedCommand(motorExamplesSubsystem, 0.5));
-    operatorController.x().whileTrue(MotorExampleCommands.ElevatorMotorPercentSpeedCommand(motorExamplesSubsystem, 0.5));
-    operatorController.y().whileTrue(MotorExampleCommands.ForkliftServoPercentSpeedCommand(motorExamplesSubsystem, 0.5));
+    operatorController.x().whileTrue(ElevatorCommands.ElevatorSpinCommand(ElevatorSubsystem));
+    operatorController.y().whileTrue(ForkliftCommands.ForkliftServoSpinCommand(ForkliftSubsystem));
   }
 
    

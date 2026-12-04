@@ -12,9 +12,7 @@ public final class Constants{
     public static final class SubsystemConstants{
         public static final int kOperatorControllerPort = 1;//the port in the driver station for the operator controller
 
-        //the CAN IDs for various devices
-        public static final int kKrakenExampleCANID = 3;
-        public static final int kKrakenFollowerExampleCANID = 4;
+      
     
         //MY NEW CODE
         public static final int driverXboxControllerPort = 1;
@@ -27,16 +25,10 @@ public final class Constants{
 
         public static final int ElevatorCANID =1; //TODO: get real CANID
         public static final int ServoCANID =1; //TODO: get real CANID
+        public static final double ElevatorPower =.1;
+        public static final double ForkliftPower =.1;
+        public static final double BreakSpeed =0;
 
-         public static final double kExampleDouble = 1.0;
-        public static final double kMotorSpeed = 0.1;
-        public static double kMotorVelocityRPS = 1;
-        public static final double kMotorPosition = 1;
-        public static final double kMotorPosition2 = 5;
-        public static final double kMotorVelocityRPS2 = .05;// (5/100). here, the 5 is the goal rps. Kraken x60 motors have a max speed of 100 rps
-        //we put the goal rps over the max to tell the motor a percent power to run! you also need to account for gear ratios if applicable
-        public static double k_exampleValueToBeTuned = 1;
     }
-
 
 }

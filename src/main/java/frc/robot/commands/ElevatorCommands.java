@@ -2,10 +2,10 @@
 
 import edu.wpi.first.wpilibj2.command.Command;
 import edu.wpi.first.wpilibj2.command.Commands;
-import frc.robot.subsystems.MechanismsSubsystem; //Imports the MotorExamples subystem
+import frc.robot.subsystems.ElevatorSubsystem; //Imports the MotorExamples subystem
 import frc.robot.Constants; // Imports the constants for use in control loops
 
-public class MotorExampleCommands extends Command {
+public class ElevatorCommands extends Command {
 /*
     these are commands! we use them to run methods from the subsystems on our robot.
     In the paramaters of the command, you put a variable for the command with the type being the subsystem you're calling from. 
@@ -16,23 +16,21 @@ public class MotorExampleCommands extends Command {
     Then, outside of the curly brackets, it specifies which subsystem to pull from in the function in the command.
     Now, we have a command that we can run in RobotContainer!
 */
-        public static Command SpinMotorPercentSpeedCommand(MechanismsSubsystem motorSubsytem, double speed){
-            return Commands.run(() -> {
-                motorSubsytem.SpinMotorPercentSpeed(speed);
-            }, motorSubsytem);
-        }
+      
+
    
-        public static Command ElevatorMotorPercentSpeedCommand (MechanismsSubsystem motorSubsystem, double speed){
+        public static Command ElevatorSpinCommand (ElevatorSubsystem motorSubsystem){
             return Commands.run(() -> {
-                motorSubsystem.ElevatorMotorPercentSpeed(speed);
+                motorSubsystem.ElevatorMotorPercentSpeed(Constants.SubsystemConstants.ElevatorPower);
             }, motorSubsystem);
         }
    
-        public static Command ForkliftServoPercentSpeedCommand (MechanismsSubsystem motorSubsystem, double speed){
+        public static Command ElevatorStopCommand (ElevatorSubsystem motorSubsystem){
             return Commands.run(() -> {
-                motorSubsystem.ForkliftServoPercentSpeed(speed);
+                motorSubsystem.ElevatorMotorPercentSpeed(Constants.SubsystemConstants.BreakSpeed);
             }, motorSubsystem);
         }
+           
 
     }       
 
