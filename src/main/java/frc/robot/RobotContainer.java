@@ -24,9 +24,9 @@ public class RobotContainer {
   // The robot's subsystems and commands are defined here...
   private final DriveSubsystem driveSubsystem = new DriveSubsystem();
 
-  CommandXboxController driveController = new CommandXboxController(Constants.driverXboxControllerPort);
+  CommandXboxController driveController = new CommandXboxController(Constants.SubsystemConstants.driverXboxControllerPort);
   
-  CommandXboxController operatorController = new CommandXboxController(Constants.operatorXboxControllerPort);
+  CommandXboxController operatorController = new CommandXboxController(Constants.SubsystemConstants.operatorXboxControllerPort);
 
   /** The container for the robot. Contains subsystems, OI devices, and commands. */
   public RobotContainer() {
@@ -35,8 +35,8 @@ public class RobotContainer {
     driveSubsystem.setDefaultCommand(
             new RunCommand(
                     () -> {
-                      driveSubsystem.drive(Constants.maxMotorOutput*driveController.getLeftY(),
-                      Constants.maxMotorOutput*driveController.getRightY());
+                      driveSubsystem.drive(Constants.SubsystemConstants.maxMotorOutput*driveController.getLeftY(),
+                      Constants.SubsystemConstants.maxMotorOutput*driveController.getRightY());
                     }
             , driveSubsystem)
     );
@@ -55,8 +55,9 @@ public class RobotContainer {
     operatorController.a()/*.whileTrue(CommandFile.CommandName(SubsystemObject))*/;
     //to use this button binding, take the comment markers out of the line of code, (these being the /* and */), and replace the example names
 
-    operatorController.b().   
-  
+    operatorController.b().whileTrue(getAutonomousCommand());
+
+  }
 
   public DriveSubsystem getDriveSubsystem() {
     return driveSubsystem;
