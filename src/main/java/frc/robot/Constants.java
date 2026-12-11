@@ -25,6 +25,8 @@ public final class Constants{
 
         public static final int ElevatorCANID =3;
         public static final int ForkliftCANID =6;
+        public static final int ElevatorCANID =3;
+        public static final int ForkliftCANID =6;
         public static final double ElevatorPower =.1;
         public static final double ForkliftPower =.1;
         public static final double BreakSpeed =0;
