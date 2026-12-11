@@ -11,8 +11,11 @@ import edu.wpi.first.wpilibj2.command.RunCommand;
 import edu.wpi.first.wpilibj2.command.SequentialCommandGroup;
 import edu.wpi.first.wpilibj2.command.button.CommandXboxController;
 import frc.robot.subsystems.DriveSubsystem;
+import frc.robot.subsystems.ForkliftSubsystem;
+import frc.robot.subsystems.ElevatorSubsystem;
 import edu.wpi.first.wpilibj2.command.Command;
-
+import frc.robot.commands.ForkliftCommands;
+import frc.robot.commands.ElevatorCommands;
 
 /**
  * This class is where the bulk of the robot should be declared. Since Command-based is a
@@ -24,19 +27,24 @@ public class RobotContainer {
   // The robot's subsystems and commands are defined here...
   private final DriveSubsystem driveSubsystem = new DriveSubsystem();
 
-  CommandXboxController driveController = new CommandXboxController(Constants.driverXboxControllerPort);
+  private final ForkliftSubsystem ForkliftSubsystem = new ForkliftSubsystem();
+  private final ElevatorSubsystem ElevatorSubsystem = new ElevatorSubsystem();
+
+  private final XboxController driveController = new XboxController(Constants.SubsystemConstants.driverXboxControllerPort);
   
-  CommandXboxController operatorController = new CommandXboxController(Constants.operatorXboxControllerPort);
+  private final CommandXboxController operatorController = new CommandXboxController(Constants.SubsystemConstants.operatorXboxControllerPort);
 
   /** The container for the robot. Contains subsystems, OI devices, and commands. */
   public RobotContainer() {
+    ForkliftSubsystem.setDefaultCommand(ForkliftCommands.ForkliftStopCommand(ForkliftSubsystem));
+    ElevatorSubsystem.setDefaultCommand(ElevatorCommands.ElevatorStopCommand(ElevatorSubsystem));
     // Configure the button bindings
     configureButtonBindings();
     driveSubsystem.setDefaultCommand(
             new RunCommand(
                     () -> {
-                      driveSubsystem.drive(Constants.maxMotorOutput*driveController.getLeftY(),
-                      Constants.maxMotorOutput*driveController.getRightY());
+                      driveSubsystem.drive(Constants.SubsystemConstants.maxMotorOutput*driveController.getLeftY(),
+                      Constants.SubsystemConstants.maxMotorOutput*driveController.getRightY());
                     }
             , driveSubsystem)
     );
@@ -52,11 +60,12 @@ public class RobotContainer {
    */
   private void configureButtonBindings() {
 
-    operatorController.a()/*.whileTrue(CommandFile.CommandName(SubsystemObject))*/;
-    //to use this button binding, take the comment markers out of the line of code, (these being the /* and */), and replace the example names
+    operatorController.a().whileTrue(ElevatorCommands.ElevatorSpinCommand(ElevatorSubsystem));
+    operatorController.b().whileTrue(ForkliftCommands.ForkliftSpinCommand(ForkliftSubsystem));
+    operatorController.x().whileTrue(ElevatorCommands.ElevatorBackSpinCommand(ElevatorSubsystem));
+    operatorController.y().whileTrue(ForkliftCommands.ForkliftBackSpinCommand(ForkliftSubsystem));
   }
    
-  
 
   public DriveSubsystem getDriveSubsystem() {
     return driveSubsystem;
