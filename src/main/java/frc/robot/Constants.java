@@ -18,13 +18,13 @@ public final class Constants{
         public static final int driverXboxControllerPort = 1;
         public static final int operatorXboxControllerPort = 1;
         public static final double maxMotorOutput = .3;
-        public static final int leftLeaderCANID = 1; //TODO: get real CANID
-        public static final int leftFollowerCANID = 1; //TODO: get real CANID
-        public static final int rightLeaderCANID = 1; //TODO: get real CANID
-        public static final int rightFollowerCANID =1; //TODO: get real CANID
+        public static final int leftLeaderCANID = 11;
+        public static final int leftFollowerCANID = 5;
+        public static final int rightLeaderCANID = 7;
+        public static final int rightFollowerCANID =4;
 
-        public static final int ElevatorCANID =1; //TODO: get real CANID
-        public static final int ForkliftCANID =1; //TODO: get real CANID
+        public static final int ElevatorCANID =3;
+        public static final int ForkliftCANID =6;
         public static final double ElevatorPower =.1;
         public static final double ForkliftPower =.1;
         public static final double BreakSpeed =0;
