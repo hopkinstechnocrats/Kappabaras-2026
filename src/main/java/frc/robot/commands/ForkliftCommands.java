@@ -22,6 +22,12 @@ public class ForkliftCommands extends Command {
             }, motorSubsystem);
         }
 
+        public static Command ForkliftBackSpinCommand (ForkliftSubsystem motorSubsystem){
+            return Commands.run(() -> {
+                motorSubsystem.ForkliftMotorPercentSpeed(-Constants.SubsystemConstants.ForkliftPower);
+            }, motorSubsystem);
+        }
+
         public static Command ForkliftStopCommand (ForkliftSubsystem motorSubsystem){
             return Commands.run(() -> {
                 motorSubsystem.ForkliftMotorPercentSpeed(Constants.SubsystemConstants.BreakSpeed);

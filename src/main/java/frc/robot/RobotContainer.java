@@ -60,12 +60,12 @@ public class RobotContainer {
    */
   private void configureButtonBindings() {
 
-    operatorController.x().whileTrue(ElevatorCommands.ElevatorSpinCommand(ElevatorSubsystem));
-    operatorController.y().whileTrue(ForkliftCommands.ForkliftSpinCommand(ForkliftSubsystem));
+    operatorController.a().whileTrue(ElevatorCommands.ElevatorSpinCommand(ElevatorSubsystem));
+    operatorController.b().whileTrue(ForkliftCommands.ForkliftSpinCommand(ForkliftSubsystem));
+    operatorController.x().whileTrue(ElevatorCommands.ElevatorBackSpinCommand(ElevatorSubsystem));
+    operatorController.y().whileTrue(ForkliftCommands.ForkliftBackSpinCommand(ForkliftSubsystem));
   }
-
    
-
 
   public DriveSubsystem getDriveSubsystem() {
     return driveSubsystem;

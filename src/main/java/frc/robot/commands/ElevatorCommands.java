@@ -24,6 +24,12 @@ public class ElevatorCommands extends Command {
                 motorSubsystem.ElevatorMotorPercentSpeed(Constants.SubsystemConstants.ElevatorPower);
             }, motorSubsystem);
         }
+
+        public static Command ElevatorBackSpinCommand (ElevatorSubsystem motorSubsystem){
+            return Commands.run(() -> {
+                motorSubsystem.ElevatorMotorPercentSpeed(-Constants.SubsystemConstants.ElevatorPower);
+            }, motorSubsystem);
+        }
    
         public static Command ElevatorStopCommand (ElevatorSubsystem motorSubsystem){
             return Commands.run(() -> {

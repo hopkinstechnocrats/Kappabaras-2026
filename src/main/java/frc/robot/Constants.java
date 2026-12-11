@@ -25,7 +25,7 @@ public final class Constants{
 
         public static final int ElevatorCANID =3; //TODO: get real CANID
         public static final int ForkliftCANID =6; //TODO: get real CANID
-        public static final double ElevatorPower =.1;
+        public static final double ElevatorPower =.6;
         public static final double ForkliftPower =.2;
         public static final double BreakSpeed =0;
 
