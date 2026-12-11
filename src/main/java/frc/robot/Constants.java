@@ -17,7 +17,7 @@ public final class Constants{
         //MY NEW CODE
         public static final int driverXboxControllerPort = 1;
         public static final int operatorXboxControllerPort = 1;
-        public static final int maxMotorOutput = 1;
+        public static final double maxMotorOutput = .3;
         public static final int leftLeaderCANID = 1; //TODO: get real CANID
         public static final int leftFollowerCANID = 1; //TODO: get real CANID
         public static final int rightLeaderCANID = 1; //TODO: get real CANID
@@ -28,6 +28,7 @@ public final class Constants{
         public static final double ElevatorPower =.1;
         public static final double ForkliftPower =.1;
         public static final double BreakSpeed =0;
+        public static final double maxMotorOutputTurbo =.6;
 
     }
 

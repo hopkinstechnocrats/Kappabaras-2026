@@ -31,6 +31,7 @@ public class RobotContainer {
   /** The container for the robot. Contains subsystems, OI devices, and commands. */
   public RobotContainer() {
     // Configure the button bindings
+
     configureButtonBindings();
     driveSubsystem.setDefaultCommand(
             new RunCommand(
@@ -44,20 +45,44 @@ public class RobotContainer {
     
   }
 
+
+  ////////////////////////////////
+  
+   private void configureButtonBindings() {
+
+    operatorController.leftTrigger().whileTrue(
+            new RunCommand(
+                    () -> {
+                      driveSubsystem.drive(Constants.SubsystemConstants.maxMotorOutputTurbo*driveController.getLeftY(),
+                      Constants.SubsystemConstants.maxMotorOutputTurbo*driveController.getRightY());
+                    }
+            , driveSubsystem)
+    );
+                  }
+  
+
+  ////////////////////////////////////////////////
+
+
+
+
+
+
+
   /**
    * Use this method to define your button->command mappings. Buttons can be created by
    * instantiating a {@link GenericHID} or one of its subclasses ({@link
    * edu.wpi.first.wpilibj.Joystick} or {@link XboxController}), and then passing it to a {@link
    * edu.wpi.first.wpilibj2.command.button.JoystickButton}.
    */
-  private void configureButtonBindings() {
+  // private void configureButtonBindings() {
 
-    operatorController.a()/*.whileTrue(CommandFile.CommandName(SubsystemObject))*/;
+  //  operatorController.a()/*.whileTrue(CommandFile.CommandName(SubsystemObject))*/;
     //to use this button binding, take the comment markers out of the line of code, (these being the /* and */), and replace the example names
 
-    operatorController.b().whileTrue(getAutonomousCommand());
+  //  operatorController.b().whileTrue(getAutonomousCommand());
 
-  }
+//  }
 
   public DriveSubsystem getDriveSubsystem() {
     return driveSubsystem;
