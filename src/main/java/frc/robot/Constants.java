@@ -17,7 +17,7 @@ public final class Constants{
         //MY NEW CODE
         public static final int driverXboxControllerPort = 0;
         public static final int operatorXboxControllerPort = 1;
-        public static final int maxMotorOutput = 1;
+        public static final double maxMotorOutput = .4;
         public static final int leftLeaderCANID = 11; //TODO: get real CANID
         public static final int leftFollowerCANID = 4; //TODO: get real CANID
         public static final int rightLeaderCANID = 7; //TODO: get real CANID
