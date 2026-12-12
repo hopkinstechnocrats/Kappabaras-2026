@@ -16,6 +16,7 @@ import frc.robot.subsystems.ElevatorSubsystem;
 import edu.wpi.first.wpilibj2.command.Command;
 import frc.robot.commands.ForkliftCommands;
 import frc.robot.commands.ElevatorCommands;
+import frc.robot.commands.DriveCommands;
 
 /**
  * This class is where the bulk of the robot should be declared. Since Command-based is a
@@ -30,7 +31,7 @@ public class RobotContainer {
   private final ForkliftSubsystem ForkliftSubsystem = new ForkliftSubsystem();
   private final ElevatorSubsystem ElevatorSubsystem = new ElevatorSubsystem();
 
-  private final XboxController driveController = new XboxController(Constants.SubsystemConstants.driverXboxControllerPort);
+  private final CommandXboxController driveController = new CommandXboxController(Constants.SubsystemConstants.driverXboxControllerPort);
   
   private final CommandXboxController operatorController = new CommandXboxController(Constants.SubsystemConstants.operatorXboxControllerPort);
 
@@ -64,6 +65,11 @@ public class RobotContainer {
     operatorController.b().whileTrue(ForkliftCommands.ForkliftSpinCommand(ForkliftSubsystem));
     operatorController.x().whileTrue(ElevatorCommands.ElevatorBackSpinCommand(ElevatorSubsystem));
     operatorController.y().whileTrue(ForkliftCommands.ForkliftBackSpinCommand(ForkliftSubsystem));
+    driveController.leftTrigger().whileTrue(DriveCommands.Drive(
+                driveSubsystem,
+                Constants.SubsystemConstants.maxMotorOutputTurbo*driveController.getLeftY(),
+                Constants.SubsystemConstants.maxMotorOutputTurbo*driveController.getRightY()
+                ));
   }
    
 
@@ -76,11 +82,10 @@ public class RobotContainer {
    * Use this to pass the autonomous command to the main {@link Robot} class.
    *
    * @return the command to run in autonomous
-   */
+   */ 
   public Command getAutonomousCommand() {
-    // An ExampleCommand will run in autonomous
     return new SequentialCommandGroup(
-      //put commands here
-    );
+      DriveCommands.Drive(driveSubsystem, .6, .6).withTimeout(2.5));
+    // An ExampleCommand will run in autonomous
   }
 }
