@@ -67,12 +67,6 @@ public class RobotContainer {
     operatorController.y().whileTrue(ForkliftCommands.ForkliftBackSpinCommand(ForkliftSubsystem));
   }
    
-
-  public DriveSubsystem getDriveSubsystem() {
-    return driveSubsystem;
-  }
-  
-  
   /**
    * Use this to pass the autonomous command to the main {@link Robot} class.
    *
@@ -81,7 +75,9 @@ public class RobotContainer {
   public Command getAutonomousCommand() {
     // An ExampleCommand will run in autonomous
     return new SequentialCommandGroup(
-      DriveCommands.Drive(driveSubsystem, -.3, -.3).withTimeout(2.5));
+      DriveCommands.Drive(driveSubsystem).withTimeout(2.5).andThen
+      (ElevatorCommands.ElevatorSpinCommand(ElevatorSubsystem).withTimeout(3.8)).andThen
+      (ForkliftCommands.ForkliftSpinCommand(ForkliftSubsystem).withTimeout(1.2)));
       //put commands here
   }
 } 
