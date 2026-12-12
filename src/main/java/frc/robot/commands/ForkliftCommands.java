@@ -18,13 +18,13 @@ public class ForkliftCommands extends Command {
 */
         public static Command ForkliftSpinCommand (ForkliftSubsystem motorSubsystem){
             return Commands.run(() -> {
-                motorSubsystem.ForkliftMotorPercentSpeed(Constants.SubsystemConstants.ForkliftPower);
+                motorSubsystem.ForkliftMotorPercentSpeed(-Constants.SubsystemConstants.ForkliftPower);
             }, motorSubsystem);
         }
 
         public static Command ForkliftBackSpinCommand (ForkliftSubsystem motorSubsystem){
             return Commands.run(() -> {
-                motorSubsystem.ForkliftMotorPercentSpeed(-Constants.SubsystemConstants.ForkliftPower);
+                motorSubsystem.ForkliftMotorPercentSpeed(Constants.SubsystemConstants.ForkliftPower);
             }, motorSubsystem);
         }
 

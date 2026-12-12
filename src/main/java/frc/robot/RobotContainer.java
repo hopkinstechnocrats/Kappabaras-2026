@@ -15,6 +15,7 @@ import frc.robot.subsystems.ForkliftSubsystem;
 import frc.robot.subsystems.ElevatorSubsystem;
 import edu.wpi.first.wpilibj2.command.Command;
 import frc.robot.commands.ForkliftCommands;
+import frc.robot.commands.DriveCommands;
 import frc.robot.commands.ElevatorCommands;
 
 /**
@@ -61,8 +62,8 @@ public class RobotContainer {
   private void configureButtonBindings() {
 
     operatorController.a().whileTrue(ElevatorCommands.ElevatorSpinCommand(ElevatorSubsystem));
-    operatorController.b().whileTrue(ForkliftCommands.ForkliftSpinCommand(ForkliftSubsystem));
-    operatorController.x().whileTrue(ElevatorCommands.ElevatorBackSpinCommand(ElevatorSubsystem));
+    operatorController.x().whileTrue(ForkliftCommands.ForkliftSpinCommand(ForkliftSubsystem));
+    operatorController.b().whileTrue(ElevatorCommands.ElevatorBackSpinCommand(ElevatorSubsystem));
     operatorController.y().whileTrue(ForkliftCommands.ForkliftBackSpinCommand(ForkliftSubsystem));
   }
    
@@ -80,7 +81,7 @@ public class RobotContainer {
   public Command getAutonomousCommand() {
     // An ExampleCommand will run in autonomous
     return new SequentialCommandGroup(
+      DriveCommands.Drive(driveSubsystem, -.6, -.6).withTimeout(2.5));
       //put commands here
-    );
   }
-}
+} 
