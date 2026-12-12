@@ -81,7 +81,7 @@ public class RobotContainer {
   public Command getAutonomousCommand() {
     // An ExampleCommand will run in autonomous
     return new SequentialCommandGroup(
-      DriveCommands.Drive(driveSubsystem, -.6, -.6).withTimeout(2.5));
+      DriveCommands.Drive(driveSubsystem, -.3, -.3).withTimeout(2.5));
       //put commands here
   }
 } 
