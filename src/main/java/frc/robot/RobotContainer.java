@@ -31,7 +31,7 @@ public class RobotContainer {
   private final ForkliftSubsystem ForkliftSubsystem = new ForkliftSubsystem();
   private final ElevatorSubsystem ElevatorSubsystem = new ElevatorSubsystem();
 
-  private final CommandXboxController driveController = new CommandXboxController(Constants.SubsystemConstants.driverXboxControllerPort);
+  private final XboxController driveController = new XboxController(Constants.SubsystemConstants.driverXboxControllerPort);
   
   private final CommandXboxController operatorController = new CommandXboxController(Constants.SubsystemConstants.operatorXboxControllerPort);
 
@@ -65,11 +65,11 @@ public class RobotContainer {
     operatorController.b().whileTrue(ForkliftCommands.ForkliftSpinCommand(ForkliftSubsystem));
     operatorController.x().whileTrue(ElevatorCommands.ElevatorBackSpinCommand(ElevatorSubsystem));
     operatorController.y().whileTrue(ForkliftCommands.ForkliftBackSpinCommand(ForkliftSubsystem));
-    driveController.leftTrigger().whileTrue(DriveCommands.Drive(
-                driveSubsystem,
-                Constants.SubsystemConstants.maxMotorOutputTurbo*driveController.getLeftY(),
-                Constants.SubsystemConstants.maxMotorOutputTurbo*driveController.getRightY()
-                ));
+    // driveController.leftTrigger().whileTrue(DriveCommands.Drive(
+    //             driveSubsystem,
+    //             Constants.SubsystemConstants.maxMotorOutputTurbo*driveController.getLeftY(),
+    //             Constants.SubsystemConstants.maxMotorOutputTurbo*driveController.getRightY()
+    //             ));
   }
    
 
@@ -85,7 +85,7 @@ public class RobotContainer {
    */ 
   public Command getAutonomousCommand() {
     return new SequentialCommandGroup(
-      DriveCommands.Drive(driveSubsystem, .6, .6).withTimeout(2.5));
+      DriveCommands.Drive(driveSubsystem, -.6, -.6).withTimeout(2.5));
     // An ExampleCommand will run in autonomous
   }
 }
